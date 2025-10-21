@@ -15,7 +15,7 @@ class WebScreenshot:
     ) -> bytes:
         """Capture web page screenshot with optional authentication"""
         async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=True)
+            browser = await p.chromium.launch(headless=False)
             page = await browser.new_page(viewport={"width": width, "height": height})
             
             try:
