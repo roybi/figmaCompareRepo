@@ -2,7 +2,13 @@
   "permissions": {
     "allow": [
       "Bash(python test_mcp_server_with_auth.py:*)",
-      "Bash(\".venv\\Scripts\\python.exe\" test_mcp_server.py)"
+      "Bash(\".venv\\Scripts\\python.exe\" test_mcp_server.py)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(D:_Devpythonfigma-compare-tool.venvScriptspython.exe d:/_Dev/python/figma-compare-tool/test_mcp_server.py)",
+      "Bash(python:*)",
+      "Bash(git add:*)"
     ],
     "deny": [],
     "ask": []

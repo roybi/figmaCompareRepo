@@ -9,7 +9,7 @@ class FigmaComparisonGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Figma Comparison Tool")
-        self.root.geometry("600x400")
+        self.root.geometry("600x550")
         
         # Style
         style = ttk.Style()
@@ -38,10 +38,31 @@ class FigmaComparisonGUI:
         self.url_entry = ttk.Entry(main_frame, width=50)
         self.url_entry.grid(row=3, column=1, pady=5, padx=5)
         
+        # Authentication section
+        auth_separator = ttk.Separator(main_frame, orient='horizontal')
+        auth_separator.grid(row=4, column=0, columnspan=2, sticky='ew', pady=15)
+        
+        auth_title = ttk.Label(main_frame, text="Web Authentication (Optional)", font=('Arial', 12, 'bold'))
+        auth_title.grid(row=5, column=0, columnspan=2, pady=5)
+        
+        # Username
+        ttk.Label(main_frame, text="Username:").grid(row=6, column=0, sticky=tk.W, pady=2)
+        self.username_entry = ttk.Entry(main_frame, width=50)
+        self.username_entry.grid(row=6, column=1, pady=2, padx=5)
+        
+        # Password
+        ttk.Label(main_frame, text="Password:").grid(row=7, column=0, sticky=tk.W, pady=2)
+        self.password_entry = ttk.Entry(main_frame, width=50, show="*")
+        self.password_entry.grid(row=7, column=1, pady=2, padx=5)
+        
+        auth_help = ttk.Label(main_frame, text="Leave blank if the website doesn't require login", 
+                             font=('Arial', 8), foreground='gray')
+        auth_help.grid(row=8, column=1, sticky=tk.W, padx=5)
+        
         # Output filename (optional)
-        ttk.Label(main_frame, text="Output File:").grid(row=4, column=0, sticky=tk.W, pady=5)
+        ttk.Label(main_frame, text="Output File:").grid(row=9, column=0, sticky=tk.W, pady=5)
         output_frame = ttk.Frame(main_frame)
-        output_frame.grid(row=4, column=1, pady=5, sticky=tk.W)
+        output_frame.grid(row=9, column=1, pady=5, sticky=tk.W)
         
         self.output_entry = ttk.Entry(output_frame, width=35)
         self.output_entry.grid(row=0, column=0, padx=(0, 5))
@@ -51,23 +72,23 @@ class FigmaComparisonGUI:
         
         optional_label = ttk.Label(main_frame, text="(Optional - leave blank for auto-generated)", 
                                   font=('Arial', 8), foreground='gray')
-        optional_label.grid(row=5, column=1, sticky=tk.W, padx=5)
+        optional_label.grid(row=10, column=1, sticky=tk.W, padx=5)
         
         # Compare button
         self.compare_btn = ttk.Button(main_frame, text="Compare", command=self.start_comparison)
-        self.compare_btn.grid(row=6, column=0, columnspan=2, pady=20)
+        self.compare_btn.grid(row=11, column=0, columnspan=2, pady=20)
         
         # Progress
         self.progress = ttk.Progressbar(main_frame, mode='indeterminate', length=400)
-        self.progress.grid(row=7, column=0, columnspan=2, pady=10)
+        self.progress.grid(row=12, column=0, columnspan=2, pady=10)
         
         # Status
         self.status_label = ttk.Label(main_frame, text="Ready", font=('Arial', 9))
-        self.status_label.grid(row=8, column=0, columnspan=2)
+        self.status_label.grid(row=13, column=0, columnspan=2)
         
         # Result text
         self.result_text = tk.Text(main_frame, height=8, width=70, state='disabled')
-        self.result_text.grid(row=9, column=0, columnspan=2, pady=10)
+        self.result_text.grid(row=14, column=0, columnspan=2, pady=10)
         
     def browse_output(self):
         """Browse for output file"""
@@ -124,6 +145,14 @@ class FigmaComparisonGUI:
             
             if output_file:
                 arguments["output_filename"] = output_file
+            
+            # Add authentication credentials if provided
+            username = self.username_entry.get().strip()
+            password = self.password_entry.get().strip()
+            
+            if username and password:
+                arguments["web_username"] = username
+                arguments["web_password"] = password
             
             result = await client.call_tool("compare_figma_to_url", arguments)
             return result

@@ -117,5 +117,6 @@ def test_without_input():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--auto":
         test_without_input()
+        
     else:
         asyncio.run(test_server_with_auth())
