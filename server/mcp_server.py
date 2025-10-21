@@ -136,6 +136,8 @@ async def call_tool(name: str, arguments: Any) -> list[TextContent]:
             figma_image = figma.get_screenshot(file_key, node_id)
             web_image = await WebScreenshot.capture(
                 url=web_url,
+                width=frame_info['width'],
+                height=frame_info['height'],
                 username=web_creds.get('username'),
                 password=web_creds.get('password'),
                 login_url=web_creds.get('login_url'),
