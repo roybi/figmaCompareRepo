@@ -9,7 +9,8 @@
       "Bash(D:_Devpythonfigma-compare-tool.venvScriptspython.exe d:/_Dev/python/figma-compare-tool/test_mcp_server.py)",
       "Bash(python:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git fetch:*)"
     ],
     "deny": [],
     "ask": []
